@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Entrar | Gestão Empresarial</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="intro" aria-label="Apresentação do sistema">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span>Gestão Empresarial</span>
+    </div>
+    <div class="intro-copy">
+      <p>Organização para o seu negócio</p>
+      <h1>Uma gestão mais simples começa aqui.</h1>
+      <p class="description">Acesse o sistema para acompanhar e organizar as informações da sua empresa em um só lugar.</p>
+    </div>
+    <div class="intro-footer">Acesso seguro à sua conta empresarial</div>
+  </aside>
+
+  <main class="login-area">
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="brand mobile-brand">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>Gestão Empresarial</span>
+      </div>
+      <h2 id="login-title">Bem-vindo de volta</h2>
+      <p class="subtitle">Entre com seu e-mail e senha para acessar sua conta.</p>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="email">E-mail</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="voce@empresa.com"
+            autocomplete="username"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="password">Senha</label>
+          <div class="password-wrap">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Digite sua senha"
+              autocomplete="current-password"
+              required
+            >
+            <button class="show-password" id="toggle-password" type="button" aria-label="Mostrar senha" aria-pressed="false">
+              Mostrar
+            </button>
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="remember" for="remember-me">
+            <input id="remember-me" name="remember-me" type="checkbox" checked>
+            Manter conectado
+          </label>
+          <button class="text-button" id="forgot-password" type="button">Esqueci minha senha</button>
+        </div>
+
+        <button class="submit-button" id="submit-button" type="submit">Entrar</button>
+        <p class="message" id="form-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="setup-note">
+        Para ativar o acesso, configure as credenciais do seu projeto Firebase no arquivo firebase.js.
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

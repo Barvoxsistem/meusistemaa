@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172b62">
+  <title>Início | Gestão Empresarial</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+  <aside class="home-sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span>Gestão Empresarial</span>
+    </div>
+
+    <nav class="home-navigation" aria-label="Menu principal">
+      <p class="navigation-label">MENU</p>
+      <button class="home-menu-button active" type="button" aria-current="page">Início</button>
+      <a class="home-menu-button" href="cadastro.html">Cadastro</a>
+      <a class="home-menu-button" href="compras.html">Compras</a>
+      <button class="home-menu-button" type="button">Relatórios</button>
+      <button class="home-menu-button" type="button">Preço</button>
+      <button class="home-menu-button" type="button">Financeiro</button>
+    </nav>
+
+    <button class="logout-button" id="logout-button" type="button">Sair da conta</button>
+  </aside>
+
+  <main class="home-main">
+    <header class="home-header">
+      <div>
+        <p class="home-eyebrow">GESTÃO EMPRESARIAL</p>
+        <h1>Página inicial</h1>
+      </div>
+      <span class="account-email" id="account-email" aria-live="polite"></span>
+    </header>
+    <section class="home-content" aria-label="Área de conteúdo"></section>
+  </main>
+
+  <script type="module" src="inicio.js"></script>
+</body>
+</html>

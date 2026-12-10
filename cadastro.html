@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172b62">
+  <title>Cadastro | Gestão Empresarial</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page registration-page">
+  <aside class="home-sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span>Gestão Empresarial</span>
+    </div>
+
+    <nav class="home-navigation" aria-label="Menu principal">
+      <p class="navigation-label">MENU</p>
+      <a class="home-menu-button" href="inicio.html">Início</a>
+      <a class="home-menu-button active" href="cadastro.html" aria-current="page">Cadastro</a>
+      <a class="home-menu-button" href="compras.html">Compras</a>
+      <button class="home-menu-button" type="button">Relatórios</button>
+      <button class="home-menu-button" type="button">Preço</button>
+      <button class="home-menu-button" type="button">Financeiro</button>
+    </nav>
+
+    <button class="logout-button" id="logout-button" type="button">Sair da conta</button>
+  </aside>
+
+  <main class="registration-main">
+    <header class="registration-header">
+      <p class="home-eyebrow">GESTÃO EMPRESARIAL</p>
+      <h1>Cadastros</h1>
+    </header>
+
+    <nav class="registration-tabs" role="tablist" aria-label="Área de cadastro">
+      <button class="registration-tab active" id="clientes-tab" type="button" role="tab" data-tab="clientes" aria-controls="clientes-panel" aria-selected="true">Clientes</button>
+      <button class="registration-tab" id="fornecedores-tab" type="button" role="tab" data-tab="fornecedores" aria-controls="fornecedores-panel" aria-selected="false">Fornecedores</button>
+      <button class="registration-tab" id="produtos-tab" type="button" role="tab" data-tab="produtos" aria-controls="produtos-panel" aria-selected="false">Produtos</button>
+      <button class="registration-tab" id="estoque-tab" type="button" role="tab" data-tab="estoque" aria-controls="estoque-panel" aria-selected="false">Estoque</button>
+    </nav>
+
+    <section class="registration-panel" id="clientes-panel" role="tabpanel" aria-labelledby="clientes-tab">
+      <h2>Cadastro de cliente</h2>
+      <form id="cliente-form">
+        <div class="registration-fields">
+          <div class="field">
+            <label for="cliente-tipo">Tipo de pessoa</label>
+            <select id="cliente-tipo" name="tipoPessoa" required>
+              <option value="fisica">Pessoa física</option>
+              <option value="juridica">Pessoa jurídica</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="cliente-nome-label" for="cliente-nome">Nome completo</label>
+            <input id="cliente-nome" name="nome" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label id="cliente-documento-label" for="cliente-documento">CPF</label>
+            <input id="cliente-documento" name="documento" type="text" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label id="cliente-inscricao-label" for="cliente-inscricao">RG</label>
+            <input id="cliente-inscricao" name="inscricao" type="text" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="cliente-cep">CEP</label>
+            <input id="cliente-cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" required>
+          </div>
+          <div class="field">
+            <label for="cliente-cidade">Cidade</label>
+            <input id="cliente-cidade" name="cidade" type="text" autocomplete="address-level2" required>
+          </div>
+          <div class="field field-wide">
+            <label for="cliente-rua">Rua</label>
+            <input id="cliente-rua" name="rua" type="text" autocomplete="street-address" required>
+          </div>
+          <div class="field">
+            <label for="cliente-email">E-mail</label>
+            <input id="cliente-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="cliente-telefone">Telefone (opcional)</label>
+            <input id="cliente-telefone" name="telefone" type="tel" autocomplete="tel">
+          </div>
+        </div>
+        <button class="submit-button registration-submit" type="submit">Cadastrar cliente</button>
+      </form>
+    </section>
+
+    <section class="registration-panel" id="fornecedores-panel" role="tabpanel" aria-labelledby="fornecedores-tab" hidden>
+      <h2>Cadastro de fornecedor</h2>
+      <form id="fornecedor-form">
+        <div class="registration-fields">
+          <div class="field">
+            <label for="fornecedor-tipo">Tipo de pessoa</label>
+            <select id="fornecedor-tipo" name="tipoPessoa" required>
+              <option value="fisica">Pessoa física</option>
+              <option value="juridica">Pessoa jurídica</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="fornecedor-nome-label" for="fornecedor-nome">Nome completo</label>
+            <input id="fornecedor-nome" name="nome" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label id="fornecedor-documento-label" for="fornecedor-documento">CPF</label>
+            <input id="fornecedor-documento" name="documento" type="text" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label id="fornecedor-inscricao-label" for="fornecedor-inscricao">RG</label>
+            <input id="fornecedor-inscricao" name="inscricao" type="text" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="fornecedor-cep">CEP</label>
+            <input id="fornecedor-cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" required>
+          </div>
+          <div class="field">
+            <label for="fornecedor-cidade">Cidade</label>
+            <input id="fornecedor-cidade" name="cidade" type="text" autocomplete="address-level2" required>
+          </div>
+          <div class="field field-wide">
+            <label for="fornecedor-rua">Rua</label>
+            <input id="fornecedor-rua" name="rua" type="text" autocomplete="street-address" required>
+          </div>
+          <div class="field">
+            <label for="fornecedor-email">E-mail</label>
+            <input id="fornecedor-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="fornecedor-telefone">Telefone (opcional)</label>
+            <input id="fornecedor-telefone" name="telefone" type="tel" autocomplete="tel">
+          </div>
+        </div>
+        <button class="submit-button registration-submit" type="submit">Cadastrar fornecedor</button>
+      </form>
+    </section>
+
+    <section class="registration-panel" id="produtos-panel" role="tabpanel" aria-labelledby="produtos-tab" hidden>
+      <h2>Cadastro de produto</h2>
+      <p class="supplier-hint" id="supplier-hint" hidden>
+        Cadastre um fornecedor antes de cadastrar produtos. <a href="#" data-open-tab="fornecedores">Ir para fornecedores</a>
+      </p>
+      <form id="produto-form">
+        <div class="registration-fields">
+          <div class="field field-wide">
+            <label for="produto-nome">Nome do produto</label>
+            <input id="produto-nome" name="nome" type="text" required>
+          </div>
+          <div class="field field-wide">
+            <label for="produto-fornecedor">Fornecedor</label>
+            <select id="produto-fornecedor" name="fornecedorCodigo" required>
+              <option value="">Selecione um fornecedor</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="produto-ncm">NCM</label>
+            <input id="produto-ncm" name="ncm" type="text" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="produto-referencia">Referência</label>
+            <input id="produto-referencia" name="referencia" type="text" required>
+          </div>
+          <div class="field">
+            <label for="produto-quantidade">Quantidade inicial em estoque</label>
+            <input id="produto-quantidade" name="quantidadeEstoque" type="number" min="0" step="0.001" value="0" required>
+          </div>
+          <div class="field">
+            <label for="produto-custo-inicial">Custo unitário inicial (R$)</label>
+            <input id="produto-custo-inicial" name="custoInicial" type="number" min="0" step="0.01" value="0" required>
+            <small class="field-hint">Informe o custo se a quantidade inicial for maior que zero.</small>
+          </div>
+        </div>
+        <button class="submit-button registration-submit" id="produto-submit" type="submit">Cadastrar produto</button>
+      </form>
+    </section>
+
+    <section class="registration-panel" id="estoque-panel" role="tabpanel" aria-labelledby="estoque-tab" hidden>
+      <h2>Estoque de produtos</h2>
+      <div class="inventory-search">
+        <label for="inventory-search">Buscar por código ou nome do produto</label>
+        <input id="inventory-search" type="search" placeholder="Digite o código ou nome">
+      </div>
+      <p class="inventory-count" id="inventory-count" aria-live="polite">Carregando produtos...</p>
+      <div class="inventory-table-wrap">
+        <table class="inventory-table">
+          <thead>
+            <tr>
+              <th scope="col">Código</th>
+              <th scope="col">Produto</th>
+              <th scope="col">Quantidade</th>
+              <th scope="col">Preço de venda</th>
+              <th scope="col">Fornecedor</th>
+              <th scope="col">NCM</th>
+              <th scope="col">Referência</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-rows">
+            <tr><td class="inventory-empty" colspan="7">Carregando produtos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="registration-message" id="registration-message" role="status" aria-live="polite" hidden></p>
+  </main>
+
+  <script type="module" src="cadastro.js"></script>
+</body>
+</html>

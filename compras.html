@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172b62">
+  <title>Compras | Gestão Empresarial</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page registration-page">
+  <aside class="home-sidebar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span>Gestão Empresarial</span>
+    </div>
+
+    <nav class="home-navigation" aria-label="Menu principal">
+      <p class="navigation-label">MENU</p>
+      <a class="home-menu-button" href="inicio.html">Início</a>
+      <a class="home-menu-button" href="cadastro.html">Cadastro</a>
+      <a class="home-menu-button active" href="compras.html" aria-current="page">Compras</a>
+      <button class="home-menu-button" type="button">Relatórios</button>
+      <button class="home-menu-button" type="button">Preço</button>
+      <button class="home-menu-button" type="button">Financeiro</button>
+    </nav>
+
+    <button class="logout-button" id="logout-button" type="button">Sair da conta</button>
+  </aside>
+
+  <main class="registration-main">
+    <header class="registration-header">
+      <p class="home-eyebrow">GESTÃO EMPRESARIAL</p>
+      <h1>Compras</h1>
+    </header>
+
+    <nav class="registration-tabs" role="tablist" aria-label="Área de compras">
+      <button class="registration-tab active" id="pedido-tab" type="button" role="tab" data-tab="pedido" aria-controls="pedido-panel" aria-selected="true">Pedido de compra</button>
+      <button class="registration-tab" id="custos-tab" type="button" role="tab" data-tab="custos" aria-controls="custos-panel" aria-selected="false">Custos e vendas</button>
+    </nav>
+
+    <section class="registration-panel" id="pedido-panel" role="tabpanel" aria-labelledby="pedido-tab">
+      <h2>Registrar compra recebida</h2>
+      <p class="purchase-note">Ao salvar, as quantidades e os custos médios dos produtos serão atualizados no estoque.</p>
+
+      <form id="purchase-form">
+        <div class="registration-fields">
+          <div class="field">
+            <label for="purchase-supplier">Fornecedor</label>
+            <select id="purchase-supplier" required>
+              <option value="">Selecione um fornecedor</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="purchase-date">Data da compra</label>
+            <input id="purchase-date" type="date" required>
+          </div>
+        </div>
+
+        <p class="supplier-hint" id="purchase-supplier-hint" hidden>
+          Cadastre um fornecedor antes de registrar uma compra. <a href="cadastro.html">Ir para cadastro</a>
+        </p>
+
+        <div class="purchase-entry">
+          <h3>Adicionar produto à compra</h3>
+          <div class="purchase-entry-grid">
+            <div class="field">
+              <label for="purchase-product-search">Buscar por código ou nome</label>
+              <input id="purchase-product-search" type="search" placeholder="Código ou nome do produto">
+            </div>
+            <div class="field">
+              <label for="purchase-product">Produto</label>
+              <select id="purchase-product" required disabled>
+                <option value="">Selecione um produto</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="purchase-quantity">Quantidade</label>
+              <input id="purchase-quantity" type="number" min="0.001" step="0.001" value="1" required>
+            </div>
+            <div class="field">
+              <label for="purchase-unit-cost">Valor unitário (R$)</label>
+              <input id="purchase-unit-cost" type="number" min="0.01" step="0.01" required>
+            </div>
+          </div>
+          <button class="secondary-button" id="add-purchase-item" type="button" disabled>Adicionar produto</button>
+        </div>
+
+        <div class="inventory-table-wrap purchase-table-wrap">
+          <table class="inventory-table">
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Produto</th>
+                <th scope="col">Quantidade</th>
+                <th scope="col">Valor unitário</th>
+                <th scope="col">Subtotal</th>
+                <th scope="col">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="purchase-items">
+              <tr><td class="inventory-empty" colspan="6">Adicione os produtos que chegaram nesta compra.</td></tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th colspan="4" scope="row">Total da compra</th>
+                <td id="purchase-total">R$ 0,00</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <button class="submit-button registration-submit purchase-submit" id="save-purchase" type="submit" disabled>Salvar compra e atualizar estoque</button>
+      </form>
+
+      <section class="purchase-history" aria-labelledby="purchase-history-title">
+        <h3 id="purchase-history-title">Compras registradas</h3>
+        <p class="inventory-count" id="purchase-history-count" aria-live="polite">Carregando compras...</p>
+        <div class="inventory-table-wrap">
+          <table class="inventory-table">
+            <thead>
+              <tr>
+                <th scope="col">Data</th>
+                <th scope="col">Fornecedor</th>
+                <th scope="col">Itens</th>
+                <th scope="col">Total</th>
+              </tr>
+            </thead>
+            <tbody id="purchase-history-rows">
+              <tr><td class="inventory-empty" colspan="4">Carregando compras...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section class="registration-panel" id="custos-panel" role="tabpanel" aria-labelledby="custos-tab" hidden>
+      <h2>Tabela de custos e venda</h2>
+      <p class="purchase-note">O custo médio é atualizado pelas compras. Escolha um preço de venda manual ou defina um markup sobre o custo.</p>
+      <div class="inventory-table-wrap">
+        <table class="inventory-table pricing-table">
+          <thead>
+            <tr>
+              <th scope="col">Código</th>
+              <th scope="col">Produto</th>
+              <th scope="col">Estoque</th>
+              <th scope="col">Custo médio</th>
+              <th scope="col">Tipo de venda</th>
+              <th scope="col">Preço de venda (R$)</th>
+              <th scope="col">Markup (%)</th>
+              <th scope="col">Ação</th>
+            </tr>
+          </thead>
+          <tbody id="pricing-rows">
+            <tr><td class="inventory-empty" colspan="8">Carregando produtos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="registration-message" id="purchase-message" role="status" aria-live="polite" hidden></p>
+  </main>
+
+  <script type="module" src="compras.js"></script>
+</body>
+</html>
